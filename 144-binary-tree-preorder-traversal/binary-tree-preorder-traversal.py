@@ -6,8 +6,15 @@
 #         self.right = right
 class Solution:
     def preorderTraversal(self, root: Optional[TreeNode]) -> List[int]:
-        def dfs(root):
-            if not root:
-                return []
-            return [root.val] + dfs(root.left) + dfs(root.right)
-        return dfs(root)
+        if not root: return []
+        st = [root]
+        print(st)
+        l = []
+        while st:
+            l.append(st[-1].val)
+            store = st.pop()
+            if store.right: st.append(store.right)
+            if store.left: st.append(store.left)
+            
+            #print(st)
+        return l
